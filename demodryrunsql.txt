@@ -1,0 +1,456 @@
+Microsoft Windows [Version 10.0.22621.4317]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\om sai>mysql -u root -p
+Enter password: *******
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 24
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| blood_bank_db      |
+| comp               |
+| company            |
+| emp                |
+| information_schema |
+| mysql              |
+| new_schema         |
+| newdb              |
+| performance_schema |
+| school             |
+| stud               |
+| student            |
+| students           |
+| sys                |
+| ved                |
+| wellness           |
++--------------------+
+16 rows in set (0.01 sec)
+
+mysql> CREATE DATABASE disaster_management;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> USE disaster_management;
+Database changed
+mysql> CREATE TABLE Flood (
+    ->     FloodID INT PRIMARY KEY,
+    ->     State VARCHAR(50),
+    ->     City VARCHAR(50),
+    ->     SeverityLevel VARCHAR(20),
+    ->     PeopleAffected INT,
+    ->     ResourceRequired INT
+    -> );
+Query OK, 0 rows affected (0.09 sec)
+
+mysql> desc flood;
++------------------+-------------+------+-----+---------+-------+
+| Field            | Type        | Null | Key | Default | Extra |
++------------------+-------------+------+-----+---------+-------+
+| FloodID          | int         | NO   | PRI | NULL    |       |
+| State            | varchar(50) | YES  |     | NULL    |       |
+| City             | varchar(50) | YES  |     | NULL    |       |
+| SeverityLevel    | varchar(20) | YES  |     | NULL    |       |
+| PeopleAffected   | int         | YES  |     | NULL    |       |
+| ResourceRequired | int         | YES  |     | NULL    |       |
++------------------+-------------+------+-----+---------+-------+
+6 rows in set (0.02 sec)
+
+mysql> CREATE TABLE Earthquake (
+    ->     EarthquakeID INT PRIMARY KEY,
+    ->     State VARCHAR(50),
+    ->     City VARCHAR(50),
+    ->     Magnitude DECIMAL(3,1),
+    ->     PeopleAffected INT,
+    ->     ResourceRequired INT
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> desc earthquake;
++------------------+--------------+------+-----+---------+-------+
+| Field            | Type         | Null | Key | Default | Extra |
++------------------+--------------+------+-----+---------+-------+
+| EarthquakeID     | int          | NO   | PRI | NULL    |       |
+| State            | varchar(50)  | YES  |     | NULL    |       |
+| City             | varchar(50)  | YES  |     | NULL    |       |
+| Magnitude        | decimal(3,1) | YES  |     | NULL    |       |
+| PeopleAffected   | int          | YES  |     | NULL    |       |
+| ResourceRequired | int          | YES  |     | NULL    |       |
++------------------+--------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> CREATE TABLE Wildfire (
+    ->     WildfireID INT PRIMARY KEY,
+    ->     State VARCHAR(50),
+    ->     City VARCHAR(50),
+    ->     FireIntensity VARCHAR(20),
+    ->     AreaAffected INT,
+    ->     ResourceRequired INT
+    -> );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> desc wildfire;
++------------------+-------------+------+-----+---------+-------+
+| Field            | Type        | Null | Key | Default | Extra |
++------------------+-------------+------+-----+---------+-------+
+| WildfireID       | int         | NO   | PRI | NULL    |       |
+| State            | varchar(50) | YES  |     | NULL    |       |
+| City             | varchar(50) | YES  |     | NULL    |       |
+| FireIntensity    | varchar(20) | YES  |     | NULL    |       |
+| AreaAffected     | int         | YES  |     | NULL    |       |
+| ResourceRequired | int         | YES  |     | NULL    |       |
++------------------+-------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> CREATE TABLE Warehouse (
+    ->     WarehouseID INT PRIMARY KEY,
+    ->     State VARCHAR(50),
+    ->     City VARCHAR(50),
+    ->     ResourceType VARCHAR(50),
+    ->     QuantityAvailable INT
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> desc warehouse;
++-------------------+-------------+------+-----+---------+-------+
+| Field             | Type        | Null | Key | Default | Extra |
++-------------------+-------------+------+-----+---------+-------+
+| WarehouseID       | int         | NO   | PRI | NULL    |       |
+| State             | varchar(50) | YES  |     | NULL    |       |
+| City              | varchar(50) | YES  |     | NULL    |       |
+| ResourceType      | varchar(50) | YES  |     | NULL    |       |
+| QuantityAvailable | int         | YES  |     | NULL    |       |
++-------------------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> CREATE TABLE InterstateTransfer (
+    ->     TransferID INT PRIMARY KEY,
+    ->     FromState VARCHAR(50),
+    ->     ToState VARCHAR(50),
+    ->     ResourceType VARCHAR(50),
+    ->     Quantity INT,
+    ->     TransferDate DATE
+    -> );
+Query OK, 0 rows affected (0.08 sec)
+
+mysql> desc interstatetransfer;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| TransferID   | int         | NO   | PRI | NULL    |       |
+| FromState    | varchar(50) | YES  |     | NULL    |       |
+| ToState      | varchar(50) | YES  |     | NULL    |       |
+| ResourceType | varchar(50) | YES  |     | NULL    |       |
+| Quantity     | int         | YES  |     | NULL    |       |
+| TransferDate | date        | YES  |     | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> CREATE TABLE Volunteer (
+    ->     VolunteerID INT PRIMARY KEY,
+    ->     Name VARCHAR(50),
+    ->     State VARCHAR(50),
+    ->     Phone VARCHAR(15),
+    ->     AssignedDisasterType VARCHAR(30),
+    ->     Role VARCHAR(50)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> desc volunteer;
++----------------------+-------------+------+-----+---------+-------+
+| Field                | Type        | Null | Key | Default | Extra |
++----------------------+-------------+------+-----+---------+-------+
+| VolunteerID          | int         | NO   | PRI | NULL    |       |
+| Name                 | varchar(50) | YES  |     | NULL    |       |
+| State                | varchar(50) | YES  |     | NULL    |       |
+| Phone                | varchar(15) | YES  |     | NULL    |       |
+| AssignedDisasterType | varchar(30) | YES  |     | NULL    |       |
+| Role                 | varchar(50) | YES  |     | NULL    |       |
++----------------------+-------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> select *from flood;
++---------+--------+--------+---------------+----------------+------------------+
+| FloodID | State  | City   | SeverityLevel | PeopleAffected | ResourceRequired |
++---------+--------+--------+---------------+----------------+------------------+
+|     101 | kerala | kerala | highest       |            200 |              100 |
++---------+--------+--------+---------------+----------------+------------------+
+1 row in set (0.00 sec)
+
+mysql> select *from warehouse;
++-------------+-------------+------+--------------+-------------------+
+| WarehouseID | State       | City | ResourceType | QuantityAvailable |
++-------------+-------------+------+--------------+-------------------+
+|         101 | maharashtra | pune | Food         |               100 |
+|         102 | delhi       | amk  | Medicines    |               200 |
++-------------+-------------+------+--------------+-------------------+
+2 rows in set (0.00 sec)
+
+mysql> select *from maharashtra;
+ERROR 1146 (42S02): Table 'disaster_management.maharashtra' doesn't exist
+mysql> select *from warehouse;
++-------------+-------------+------+--------------+-------------------+
+| WarehouseID | State       | City | ResourceType | QuantityAvailable |
++-------------+-------------+------+--------------+-------------------+
+|         101 | maharashtra | pune | Food         |               100 |
+|         102 | delhi       | amk  | Medicines    |               200 |
++-------------+-------------+------+--------------+-------------------+
+2 rows in set (0.00 sec)
+
+mysql> select *from interstatesransfer;
+ERROR 1146 (42S02): Table 'disaster_management.interstatesransfer' doesn't exist
+mysql> select *from volunteer;
++-------------+------+-------------+--------+----------------------+-------+
+| VolunteerID | Name | State       | Phone  | AssignedDisasterType | Role  |
++-------------+------+-------------+--------+----------------------+-------+
+|         101 | ved  | maharashtra | 555252 | flood                | medic |
++-------------+------+-------------+--------+----------------------+-------+
+1 row in set (0.00 sec)
+
+mysql> select *from flood;
++---------+--------+--------+---------------+----------------+------------------+
+| FloodID | State  | City   | SeverityLevel | PeopleAffected | ResourceRequired |
++---------+--------+--------+---------------+----------------+------------------+
+|     101 | kerala | kerala | highest       |            200 |              100 |
+|     102 | assam  | assam  | lowest        |            120 |               50 |
++---------+--------+--------+---------------+----------------+------------------+
+2 rows in set (0.00 sec)
+
+mysql> INSERT INTO Flood VALUES (1,'Maharashtra','Mumbai','High',5000,2000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Flood VALUES (2,'Kerala','Kochi','Medium',3000,1200);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Flood VALUES (3,'Assam','Guwahati','Severe',7000,2500);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Flood VALUES (4,'Bihar','Patna','Low',1500,600);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Flood VALUES (5,'Tamil Nadu','Chennai','High',4500,1800);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from flood;
++---------+-------------+----------+---------------+----------------+------------------+
+| FloodID | State       | City     | SeverityLevel | PeopleAffected | ResourceRequired |
++---------+-------------+----------+---------------+----------------+------------------+
+|       1 | Maharashtra | Mumbai   | High          |           5000 |             2000 |
+|       2 | Kerala      | Kochi    | Medium        |           3000 |             1200 |
+|       3 | Assam       | Guwahati | Severe        |           7000 |             2500 |
+|       4 | Bihar       | Patna    | Low           |           1500 |              600 |
+|       5 | Tamil Nadu  | Chennai  | High          |           4500 |             1800 |
+|     101 | kerala      | kerala   | highest       |            200 |              100 |
+|     102 | assam       | assam    | lowest        |            120 |               50 |
++---------+-------------+----------+---------------+----------------+------------------+
+7 rows in set (0.00 sec)
+
+mysql> select *from earthquake;
++--------------+--------+----------+-----------+----------------+------------------+
+| EarthquakeID | State  | City     | Magnitude | PeopleAffected | ResourceRequired |
++--------------+--------+----------+-----------+----------------+------------------+
+|          101 | punjab | amritsar |       1.2 |            100 |               50 |
++--------------+--------+----------+-----------+----------------+------------------+
+1 row in set (0.00 sec)
+
+mysql> INSERT INTO Earthquake VALUES (1,'Gujarat','Bhuj',6.5,3000,1500);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Earthquake VALUES (2,'Himachal Pradesh','Shimla',5.8,2000,900);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Earthquake VALUES (3,'Sikkim','Gangtok',4.9,1200,500);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Earthquake VALUES (4,'Jammu & Kashmir','Srinagar',6.1,3500,1700);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Earthquake VALUES (5,'Uttarakhand','Pithoragarh',5.5,1800,800);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from earthquake;
++--------------+------------------+-------------+-----------+----------------+------------------+
+| EarthquakeID | State            | City        | Magnitude | PeopleAffected | ResourceRequired |
++--------------+------------------+-------------+-----------+----------------+------------------+
+|            1 | Gujarat          | Bhuj        |       6.5 |           3000 |             1500 |
+|            2 | Himachal Pradesh | Shimla      |       5.8 |           2000 |              900 |
+|            3 | Sikkim           | Gangtok     |       4.9 |           1200 |              500 |
+|            4 | Jammu & Kashmir  | Srinagar    |       6.1 |           3500 |             1700 |
+|            5 | Uttarakhand      | Pithoragarh |       5.5 |           1800 |              800 |
+|          101 | punjab           | amritsar    |       1.2 |            100 |               50 |
++--------------+------------------+-------------+-----------+----------------+------------------+
+6 rows in set (0.00 sec)
+
+mysql> select *from wildfire;
++------------+-------------+--------+---------------+--------------+------------------+
+| WildfireID | State       | City   | FireIntensity | AreaAffected | ResourceRequired |
++------------+-------------+--------+---------------+--------------+------------------+
+|        103 | maharashtra | nashik | high          |           20 |               10 |
++------------+-------------+--------+---------------+--------------+------------------+
+1 row in set (0.00 sec)
+
+mysql> INSERT INTO Wildfire VALUES (1,'Uttarakhand','Dehradun','Severe',1200,800);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Wildfire VALUES (2,'Madhya Pradesh','Bhopal','High',2000,1100);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Wildfire VALUES (3,'Maharashtra','Nagpur','Medium',900,400);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Wildfire VALUES (4,'Chhattisgarh','Raipur','Low',600,300);
+Query OK, 1 row affected (0.50 sec)
+
+mysql> INSERT INTO Wildfire VALUES (5,'Odisha','Sambalpur','High',1700,950);
+Query OK, 1 row affected (1.07 sec)
+
+mysql> select *from wildfire;
++------------+----------------+-----------+---------------+--------------+------------------+
+| WildfireID | State          | City      | FireIntensity | AreaAffected | ResourceRequired |
++------------+----------------+-----------+---------------+--------------+------------------+
+|          1 | Uttarakhand    | Dehradun  | Severe        |         1200 |              800 |
+|          2 | Madhya Pradesh | Bhopal    | High          |         2000 |             1100 |
+|          3 | Maharashtra    | Nagpur    | Medium        |          900 |              400 |
+|          4 | Chhattisgarh   | Raipur    | Low           |          600 |              300 |
+|          5 | Odisha         | Sambalpur | High          |         1700 |              950 |
+|        103 | maharashtra    | nashik    | high          |           20 |               10 |
++------------+----------------+-----------+---------------+--------------+------------------+
+6 rows in set (0.00 sec)
+
+mysql> INSERT INTO Warehouse VALUES (1,'Delhi','Delhi','Food',10000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Warehouse VALUES (2,'Maharashtra','Mumbai','Medicines',7000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Warehouse VALUES (3,'Gujarat','Ahmedabad','Water',8000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Warehouse VALUES (4,'Karnataka','Bangalore','Blankets',5000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Warehouse VALUES (5,'Tamil Nadu','Chennai','Clothes',6000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from warehouse;
++-------------+-------------+-----------+--------------+-------------------+
+| WarehouseID | State       | City      | ResourceType | QuantityAvailable |
++-------------+-------------+-----------+--------------+-------------------+
+|           1 | Delhi       | Delhi     | Food         |             10000 |
+|           2 | Maharashtra | Mumbai    | Medicines    |              7000 |
+|           3 | Gujarat     | Ahmedabad | Water        |              8000 |
+|           4 | Karnataka   | Bangalore | Blankets     |              5000 |
+|           5 | Tamil Nadu  | Chennai   | Clothes      |              6000 |
+|         101 | maharashtra | pune      | Food         |               100 |
+|         102 | delhi       | amk       | Medicines    |               200 |
++-------------+-------------+-----------+--------------+-------------------+
+7 rows in set (0.00 sec)
+
+mysql> INSERT INTO InterstateTransfer VALUES (1,'Delhi','Maharashtra','Food',2000,'2026-01-15');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO InterstateTransfer VALUES (2,'Gujarat','Assam','Water',1500,'2026-01-18');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO InterstateTransfer VALUES (3,'Karnataka','Kerala','Medicines',1000,'2026-01-20');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> INSERT INTO InterstateTransfer VALUES (4,'Tamil Nadu','Bihar','Clothes',1200,'2026-01-22');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO InterstateTransfer VALUES (5,'Maharashtra','Odisha','Blankets',800,'2026-01-25');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from interstatetransfer;
++------------+-------------+-------------+--------------+----------+--------------+
+| TransferID | FromState   | ToState     | ResourceType | Quantity | TransferDate |
++------------+-------------+-------------+--------------+----------+--------------+
+|          1 | Delhi       | Maharashtra | Food         |     2000 | 2026-01-15   |
+|          2 | Gujarat     | Assam       | Water        |     1500 | 2026-01-18   |
+|          3 | Karnataka   | Kerala      | Medicines    |     1000 | 2026-01-20   |
+|          4 | Tamil Nadu  | Bihar       | Clothes      |     1200 | 2026-01-22   |
+|          5 | Maharashtra | Odisha      | Blankets     |      800 | 2026-01-25   |
+|       1011 | maharashtra | kerala      | Food         |       30 | 2026-02-02   |
++------------+-------------+-------------+--------------+----------+--------------+
+6 rows in set (0.00 sec)
+
+mysql> INSERT INTO Volunteer VALUES (1,'Rahul','Maharashtra','9876543210','Flood','Medical Support');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Volunteer VALUES (2,'Anjali','Gujarat','9123456780','Earthquake','Rescue Team');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Volunteer VALUES (3,'Amit','Uttarakhand','9988776655','Wildfire','Fire Control');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Volunteer VALUES (4,'Priya','Kerala','9090909090','Flood','Food Distribution');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO Volunteer VALUES (5,'Vikram','Delhi','9345678901','Earthquake','Logistics Support');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from volunteer;
++-------------+--------+-------------+------------+----------------------+-------------------+
+| VolunteerID | Name   | State       | Phone      | AssignedDisasterType | Role              |
++-------------+--------+-------------+------------+----------------------+-------------------+
+|           1 | Rahul  | Maharashtra | 9876543210 | Flood                | Medical Support   |
+|           2 | Anjali | Gujarat     | 9123456780 | Earthquake           | Rescue Team       |
+|           3 | Amit   | Uttarakhand | 9988776655 | Wildfire             | Fire Control      |
+|           4 | Priya  | Kerala      | 9090909090 | Flood                | Food Distribution |
+|           5 | Vikram | Delhi       | 9345678901 | Earthquake           | Logistics Support |
+|         101 | ved    | maharashtra | 555252     | flood                | medic             |
++-------------+--------+-------------+------------+----------------------+-------------------+
+6 rows in set (0.00 sec)
+
+mysql> select *from interstatetransfer;
++------------+-------------+-------------+--------------+----------+--------------+
+| TransferID | FromState   | ToState     | ResourceType | Quantity | TransferDate |
++------------+-------------+-------------+--------------+----------+--------------+
+|          1 | Delhi       | Maharashtra | Food         |     2000 | 2026-01-15   |
+|          2 | Gujarat     | Assam       | Water        |     1500 | 2026-01-18   |
+|          3 | Karnataka   | Kerala      | Medicines    |     1000 | 2026-01-20   |
+|          4 | Tamil Nadu  | Bihar       | Clothes      |     1200 | 2026-01-22   |
+|          5 | Maharashtra | Odisha      | Blankets     |      800 | 2026-01-25   |
+|         10 | delhi       | maharashtra | Food         |      500 | 2026-02-10   |
+|       1011 | maharashtra | kerala      | Food         |       30 | 2026-02-02   |
++------------+-------------+-------------+--------------+----------+--------------+
+7 rows in set (0.00 sec)
+
+mysql> select *from warehouse;
++-------------+-------------+-----------+--------------+-------------------+
+| WarehouseID | State       | City      | ResourceType | QuantityAvailable |
++-------------+-------------+-----------+--------------+-------------------+
+|           1 | Delhi       | Delhi     | Food         |              9500 |
+|           2 | Maharashtra | Mumbai    | Medicines    |              7000 |
+|           3 | Gujarat     | Ahmedabad | Water        |              8000 |
+|           4 | Karnataka   | Bangalore | Blankets     |              5000 |
+|           5 | Tamil Nadu  | Chennai   | Clothes      |              6000 |
+|         101 | maharashtra | pune      | Food         |               600 |
+|         102 | delhi       | amk       | Medicines    |               200 |
++-------------+-------------+-----------+--------------+-------------------+
+7 rows in set (0.00 sec)
+
+mysql> select *from warehouse;
++-------------+-------------+-----------+--------------+-------------------+
+| WarehouseID | State       | City      | ResourceType | QuantityAvailable |
++-------------+-------------+-----------+--------------+-------------------+
+|           1 | Delhi       | Delhi     | Food         |              9500 |
+|           2 | Maharashtra | Mumbai    | Medicines    |              7000 |
+|           3 | Gujarat     | Ahmedabad | Water        |              8000 |
+|           4 | Karnataka   | Bangalore | Blankets     |              5000 |
+|           5 | Tamil Nadu  | Chennai   | Clothes      |              6000 |
+|         102 | delhi       | amk       | Medicines    |               200 |
++-------------+-------------+-----------+--------------+-------------------+
+6 rows in set (0.00 sec)
+
+mysql>
